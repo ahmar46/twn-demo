@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TWN — The Coding Dojo</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">⚡ TWN</div>
+          <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+          <div class="nav-links" id="navLinks">
+            <a href="#features">Features</a>
+            <a href="#waitlist">Waitlist</a>
+            <a href="#about">About</a>
+            <a class="cta" href="#waitlist">Join</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero container">
+      <div>
+        <h1>WELCOME TO THE PIXEL DOJO ⚡</h1>
+        <p>
+          Level up your coding skills like it’s a retro RPG. Quests, XP,
+          leaderboards, and memes. The dojo awaits...
+        </p>
+        <div class="actions">
+          <button
+            class="btn btn-primary"
+            onclick="document.getElementById('email').focus()"
+          >
+            Join Waitlist
+          </button>
+          <button class="btn btn-outline">Preview</button>
+        </div>
+      </div>
+      <div>
+        <img
+          src="https://i.ibb.co/9T9vbmz/pixel-character.png"
+          alt="pixel character"
+        />
+      </div>
+    </section>
+
+    <section id="features" class="container">
+      <div class="features">
+        <div class="feature">
+          <h3>⚔️ Quests</h3>
+          <p>Daily coding challenges to grind XP.</p>
+        </div>
+        <div class="feature">
+          <h3>🕹️ Battles</h3>
+          <p>Compete with warriors & climb ranks.</p>
+        </div>
+        <div class="feature">
+          <h3>💾 Loot</h3>
+          <p>Earn rewards & unlock new coding powers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist" class="container">
+      <div class="waitlist">
+        <h2>🚀 JOIN THE LAUNCH PARTY</h2>
+        <p>Be the first to enter the dojo when gates open.</p>
+        <form id="waitlistForm">
+          <input type="email" id="email" placeholder="EMAIL" required />
+          <button type="submit">JOIN</button>
+        </form>
+        <p
+          id="msg"
+          style="
+            margin-top: 12px;
+            color: var(--accent2);
+            font-weight: 600;
+            font-family: 'Press Start 2P';
+            font-size: 0.8rem;
+          "
+        ></p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2025 TWN — Pixel Dojo</div>
+      <div class="socials">
+        <a href="#">Discord</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+    </footer>
+
+    <script src="script.js
+    "></script>
+  </body>
+</html>

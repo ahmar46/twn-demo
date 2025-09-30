@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TWN — The CS Dojo (Waitlist)</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* -------------------------
+       BASIC RESET / VARIABLES
+       ------------------------- */
+      :root {
+        --bg-1: #0b1020;
+        --accent: #ff8a00;
+        --accent-2: #ffd166;
+        --card: rgba(255, 255, 255, 0.04);
+        --glass: rgba(255, 255, 255, 0.04);
+        --muted: #bfc7d0;
+        --max-width: 1100px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: Inter, system-ui, Arial, sans-serif;
+        background: radial-gradient(
+            1200px 600px at 10% 10%,
+            rgba(255, 138, 0, 0.06),
+            transparent
+          ),
+          linear-gradient(180deg, #061022 0%, #071027 50%, #05111d 100%);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* -------------------------
+       LAYOUT
+       ------------------------- */
+      .wrap {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 28px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 0;
+        color: var(--accent-2);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 138, 0, 0.95),
+          rgba(255, 210, 100, 0.9)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #07111d;
+        box-shadow: 0 6px 18px rgba(255, 138, 0, 0.12);
+      }
+      nav a {
+        margin-left: 18px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .cta {
+        background: linear-gradient(90deg, var(--accent), #ff5a00);
+        padding: 8px 12px;
+        border-radius: 10px;
+        color: #07111d;
+        font-weight: 700;
+        box-shadow: 0 6px 18px rgba(255, 90, 0, 0.12);
+      }
+
+      /* -------------------------
+       HERO
+       ------------------------- */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 28px;
+        align-items: center;
+        padding: 40px 0;
+      }
+      .hero .eyebrow {
+        color: var(--accent-2);
+        font-weight: 700;
+      }
+      .hero h1 {
+        font-size: 2.25rem;
+        color: var(--accent-2);
+        margin: 8px 0 12px;
+        line-height: 1.05;
+      }
+      .hero p {
+        color: var(--muted);
+        margin: 0 0 18px;
+      }
+      .hero .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 10px 14px;
+        border-radius: 10px;
+        color: var(--accent-2);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: linear-gradient(90deg, var(--accent), #ff5a00);
+        color: #07111d;
+        border: none;
+        box-shadow: 0 10px 30px rgba(255, 138, 0, 0.08);
+      }
+      .mockup {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.02)
+        );
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        height: 100%;
+      }
+
+      /* Small preview card inside mockup */
+      .mock-screen {
+        background: #07111d;
+        border-radius: 10px;
+        padding: 12px;
+        color: var(--muted);
+        height: 260px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .mock-screen pre {
+        background: #05060a;
+        padding: 8px;
+        border-radius: 8px;
+        color: #cde;
+        font-size: 12px;
+        margin: 0;
+        flex: 1;
+        overflow: auto;
+      }
+
+      /* -------------------------
+       FEATURES
+       ------------------------- */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 28px;
+      }
+      .feature {
+        background: var(--card);
+        padding: 18px;
+        border-radius: 12px;
+        color: var(--muted);
+        min-height: 100px;
+      }
+      .feature h4 {
+        color: var(--accent-2);
+        margin: 0 0 8px;
+      }
+
+      /* -------------------------
+       WAITLIST / SIGNUP CARD
+       ------------------------- */
+      .waitlist-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.02)
+        );
+        padding: 18px;
+        border-radius: 14px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .waitlist-card h3 {
+        margin: 0;
+        color: var(--accent-2);
+      }
+      .waitlist-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .form-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .form-row input[type="email"] {
+        flex: 1;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        background: transparent;
+        color: var(--accent-2);
+        outline: none;
+      }
+      .form-row button {
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: none;
+        background: linear-gradient(90deg, var(--accent), #ff5a00);
+        color: #07111d;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .joined {
+        color: var(--accent-2);
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      /* Timer layout */
+      .timer {
+        display: flex;
+        gap: 10px;
+      }
+      .tick {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 10px;
+        border-radius: 10px;
+        color: var(--accent-2);
+        text-align: center;
+        min-width: 60px;
+      }
+      .tick .num {
+        font-weight: 700;
+        font-size: 1.1rem;
+        display: block;
+      }
+      .tick .lbl {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      /* -------------------------
+       FOOTER
+       ------------------------- */
+      footer {
+        margin-top: 40px;
+        padding: 20px 0;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .socials a {
+        margin-left: 12px;
+        color: var(--muted);
+      }
+
+      /* -------------------------
+       RESPONSIVE
+       ------------------------- */
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 520px) {
+        header {
+          padding: 10px 0;
+        }
+        .wrap {
+          padding: 16px;
+        }
+        .features {
+          grid-template-columns: 1fr;
+        }
+        .timer {
+          flex-wrap: wrap;
+        }
+        .tick {
+          flex: 0 0 48%;
+        }
+      }
+
+      /* utility */
+      .muted {
+        color: var(--muted);
+      }
+      .small {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap" id="app">
+      <!-- HEADER -->
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden>
+            T<span style="font-size: 0.6rem">WN</span>
+          </div>
+          <div>
+            <div style="font-weight: 700; color: var(--accent-2)">
+              TWN — The CS Dojo
+            </div>
+            <div class="small muted">Code Like a Warrior</div>
+          </div>
+        </div>
+
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#waitlist">Waitlist</a>
+          <a href="#updates">Updates</a>
+          <a class="cta" href="#waitlist">Join</a>
+        </nav>
+      </header>
+
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div>
+          <div class="eyebrow">Training Arc in Progress ⚡</div>
+          <h1 id="hero-heading">
+            Learn to code is fun with us — join the dojo.
+          </h1>
+          <p>
+            Quests • Challenges • Cheatsheets • Community — build real skills
+            with short missions and daily practice.
+          </p>
+
+          <div class="actions">
+            <button
+              class="btn-primary"
+              onclick="document.getElementById('emailInput').focus()"
+            >
+              Join the Waitlist
+            </button>
+            <button class="btn" onclick="showDemo()">Preview Lesson</button>
+          </div>
+
+          <div
+            style="
+              margin-top: 18px;
+              display: flex;
+              gap: 12px;
+              align-items: center;
+            "
+          >
+            <div class="joined" id="joinedCount">~ 1k+ Warriors joined</div>
+            <div class="small muted">• Live countdown until the launch</div>
+          </div>
+        </div>
+
+        <div class="mockup" aria-hidden>
+          <div style="display: flex; gap: 12px">
+            <div style="flex: 1">
+              <div
+                style="
+                  font-size: 0.85rem;
+                  color: var(--muted);
+                  margin-bottom: 8px;
+                "
+              >
+                Lesson preview
+              </div>
+              <div class="mock-screen">
+                <div style="display: flex; gap: 8px; align-items: center">
+                  <div
+                    style="
+                      width: 38px;
+                      height: 38px;
+                      border-radius: 8px;
+                      background: linear-gradient(
+                        90deg,
+                        var(--accent),
+                        #ff5a00
+                      );
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      font-weight: 700;
+                      color: #07111d;
+                    "
+                  >
+                    T
+                  </div>
+                  <div style="font-weight: 700; color: var(--accent-2)">
+                    Lesson 01 · Intro to JS
+                  </div>
+                </div>
+                <pre id="mockCode" style="margin-top: 6px">
+// Example: print to console
+function greet(name){
+  console.log("Hello, " + name);
+}
+greet("TWN Warrior");</pre
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="features">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+          "
+        >
+          <h2 style="color: var(--accent-2)">What TWN offers</h2>
+          <div class="small muted">
+            Follow the dojo — daily missions & short lessons
+          </div>
+        </div>
+
+        <div class="features" style="margin-top: 12px">
+          <div class="feature">
+            <h4>Quests & Missions</h4>
+            <div class="muted">
+              Short lessons with real tasks. Complete missions to earn XP and
+              badges.
+            </div>
+          </div>
+
+          <div class="feature">
+            <h4>Interactive Playground</h4>
+            <div class="muted">
+              Write & run JavaScript inside the platform (MVP: JS first).
+            </div>
+          </div>
+
+          <div class="feature">
+            <h4>Community & Challenges</h4>
+            <div class="muted">
+              Weekly dojo challenges — climb the leaderboard and share wins.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WAITLIST -->
+      <section
+        id="waitlist"
+        style="
+          margin-top: 26px;
+          display: grid;
+          grid-template-columns: 1fr 360px;
+          gap: 22px;
+          align-items: start;
+        "
+      >
+        <div>
+          <h3 style="color: var(--accent-2)">Reserve your spot in the dojo</h3>
+          <p class="muted">
+            Be one of the first warriors to access TWN when we launch. Early
+            joiners get founding badges & exclusive perks.
+          </p>
+
+          <!-- extra content about perks -->
+          <ul class="small muted" style="margin-top: 12px">
+            <li>Founding warrior badge</li>
+            <li>Early access to JS challenge</li>
+            <li>Invite-only Discord channel</li>
+          </ul>
+        </div>
+
+        <!-- card: waitlist form + countdown -->
+        <div class="waitlist-card" role="region" aria-label="Waitlist signup">
+          <h3>Join the Waitlist</h3>
+          <p class="small muted">Get notified when the dojo opens.</p>
+
+          <!-- FORM: NOTE - this form uses Google Apps Script POST (FormData). Replace SCRIPT_URL -->
+          <form id="waitlistForm">
+            <div class="form-row">
+              <input
+                id="emailInput"
+                name="email"
+                type="email"
+                placeholder="your@email.com"
+                required
+              />
+              <button type="submit">Get Notified</button>
+            </div>
+          </form>
+
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-top: 6px;
+            "
+          >
+            <div class="small muted">Trusted by early warriors</div>
+            <div class="small muted">No spam • Unsubscribe anytime</div>
+          </div>
+
+          <div
+            style="
+              margin-top: 14px;
+              display: flex;
+              gap: 8px;
+              align-items: center;
+            "
+            class="timer"
+            aria-hidden
+          >
+            <div class="tick">
+              <span class="num" id="days">0</span><span class="lbl">DAYS</span>
+            </div>
+            <div class="tick">
+              <span class="num" id="hours">0</span><span class="lbl">HRS</span>
+            </div>
+            <div class="tick">
+              <span class="num" id="minutes">0</span
+              ><span class="lbl">MINS</span>
+            </div>
+            <div class="tick">
+              <span class="num" id="seconds">0</span
+              ><span class="lbl">SECS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- UPDATES / SOCIAL PROOF -->
+      <section id="updates" style="margin-top: 28px">
+        <h3 style="color: var(--accent-2)">Latest Dojo Updates</h3>
+        <div
+          style="display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap"
+        >
+          <div
+            style="
+              background: var(--card);
+              padding: 12px;
+              border-radius: 10px;
+              min-width: 260px;
+              color: var(--muted);
+            "
+          >
+            <strong>Day 1</strong>
+            <div class="small muted" style="margin-top: 6px">
+              UI design finalized • pixel mascot ready
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--card);
+              padding: 12px;
+              border-radius: 10px;
+              min-width: 260px;
+              color: var(--muted);
+            "
+          >
+            <strong>Day 2</strong>
+            <div class="small muted" style="margin-top: 6px">
+              Waitlist live • IG hype plan active
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer>
+        <div class="small muted">© <strong>TWN</strong> — The CS Dojo</div>
+        <div class="socials">
+          <a href="#" target="_blank">IG</a>
+          <a href="#" target="_blank">Discord</a>
+          <a href="#" target="_blank">Twitter</a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- -------------------------
+       JS: timer, form integration, helpers
+       ------------------------- -->
+    <script>
+      /* -------------------------
+       COUNTDOWN TIMER
+       Replace the date below with your launch date.
+       ------------------------- */
+      const launchDate = new Date("Dec 31, 2025 00:00:00").getTime();
+
+      function updateTimer() {
+        const now = Date.now();
+        const dist = launchDate - now;
+        if (dist <= 0) {
+          document.getElementById("days").innerText = 0;
+          document.getElementById("hours").innerText = 0;
+          document.getElementById("minutes").innerText = 0;
+          document.getElementById("seconds").innerText = 0;
+          return;
+        }
+        const days = Math.floor(dist / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((dist % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = days;
+        document.getElementById("hours").innerText = hours;
+        document.getElementById("minutes").innerText = minutes;
+        document.getElementById("seconds").innerText = seconds;
+      }
+      updateTimer();
+      setInterval(updateTimer, 1000);
+
+      /* -------------------------
+       WAITLIST FORM -> GOOGLE SHEETS
+       Replace SCRIPT_URL with your Google Apps Script URL (deployed as Web App)
+       If you prefer Mailchimp, swap this for their POST form action.
+       ------------------------- */
+      const waitlistForm = document.getElementById("waitlistForm");
+      const SCRIPT_URL = "YOUR_GOOGLE_SCRIPT_WEBAPP_URL_HERE"; // <<< REPLACE THIS
+      waitlistForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = e.target.email.value.trim();
+        if (!email) return alert("Enter an email");
+
+        // send FormData (works with Google Apps Script doPost)
+        const fd = new FormData();
+        fd.append("email", email);
+
+        try {
+          const res = await fetch(SCRIPT_URL, { method: "POST", body: fd });
+          if (!res.ok) throw new Error("Network error");
+          // success UI
+          showToast("You're on the waitlist! 🎉");
+          e.target.reset();
+          incrementJoinedCounter();
+        } catch (err) {
+          console.error(err);
+          showToast("Oops — couldn't save. Check your script URL or internet.");
+        }
+      });
+
+      /* -------------------------
+       SMALL TOAST MSG
+       ------------------------- */
+      function showToast(msg) {
+        const node = document.createElement("div");
+        node.textContent = msg;
+        Object.assign(node.style, {
+          position: "fixed",
+          left: "50%",
+          transform: "translateX(-50%)",
+          bottom: "24px",
+          background: "#07111d",
+          color: "white",
+          padding: "10px 14px",
+          borderRadius: "8px",
+          boxShadow: "0 8px 30px rgba(0,0,0,0.6)",
+          zIndex: 9999,
+        });
+        document.body.appendChild(node);
+        setTimeout(() => (node.style.opacity = "0.01"), 2200);
+        setTimeout(() => node.remove(), 2600);
+      }
+
+      /* -------------------------
+       FAKE JOINED COUNTER (optional)
+       If you want to fetch a real count from Google Sheet, add an endpoint that returns the count.
+       For now we simulate / increment locally so visitors see social proof.
+       ------------------------- */
+      let joined = 1047; // set an initial realistic number
+      const joinedEl = document.getElementById("joinedCount");
+      function refreshJoined() {
+        joinedEl.textContent = `~ ${joined}+ Warriors joined`;
+      }
+      function incrementJoinedCounter() {
+        joined += 1;
+        refreshJoined();
+      }
+      refreshJoined();
+
+      /* -------------------------
+       DEMO: preview lesson button (opens mock code) — just a small UX helper
+       ------------------------- */
+      function showDemo() {
+        const pre = document.getElementById("mockCode");
+        pre.style.background = "#07111d";
+        pre.style.boxShadow = "inset 0 0 40px rgba(255,138,0,0.04)";
+        showToast("Preview lesson shown — real playground coming soon");
+      }
+
+      /* -------------------------
+       MIGRATION NOTES (for later Next.js conversion)
+       - Turn sections into components: Header, Hero, Features, WaitlistCard, Footer.
+       - Move CSS into Tailwind or global stylesheet.
+       - Replace form POST with API route (pages/api/subscribe) that proxies to Google Script or Mailchimp.
+       - Countdown and joined counter can be React state hooks.
+       ------------------------- */
+    </script>
+  </body>
+</html>
